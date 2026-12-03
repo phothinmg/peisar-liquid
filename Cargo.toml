@@ -5,6 +5,18 @@ edition = "2024"
 license = "Apache-2.0"
 repository = "https://github.com/phothinmg/peisar-liquid"
 readme = "README.md"
+exclude = [
+    "tests/**/*",
+    "test/**/*",
+    "specs/**/*",
+    "scripts/**/*",
+    "gpg.sh",
+    "package.json",
+    "package-lock.json",
+    "napi.config.json",
+    ".vscode",
+    ".gitignore",
+]
 
 
 
