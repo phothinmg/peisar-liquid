@@ -1,3 +1,5 @@
+//! Jekyll-compatible Liquid include tag.
+
 use super::partial::HybridPartialSource;
 use std::io::Write;
 use std::sync::{Arc, OnceLock, Weak};
@@ -12,9 +14,12 @@ use liquid_core::{
 use liquid_engine::model::{Object, Scalar, Value, ValueView};
 use liquid_engine::partials::PartialSource;
 
+/// Liquid `{% include %}` tag implementation with Jekyll-style parameters.
 #[derive(Clone)]
 pub struct JekyllIncludeTag {
+    /// Source used to resolve included partial templates.
     pub source: Arc<HybridPartialSource>,
+    /// Weak reference slot for the parser used to render included templates.
     pub parser: Arc<OnceLock<Weak<Parser>>>,
 }
 

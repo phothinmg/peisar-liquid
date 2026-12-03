@@ -1,3 +1,5 @@
+//! JavaScript-backed Liquid tags.
+
 use napi::bindgen_prelude::*;
 use napi::threadsafe_function::ThreadsafeFunction;
 use std::io::Write;
@@ -8,14 +10,24 @@ use liquid_core::{
 };
 use liquid_engine::ValueView;
 
+/// Arguments passed to a registered Liquid tag callback.
+///
+/// Each element is an evaluated tag argument in source order.
 pub type LiquidTagArgs = FnArgs<(Vec<serde_json::Value>,)>;
+
+/// A tag callback result, either returned immediately or asynchronously.
 pub type LiquidTagReturn = Either<String, Promise<String>>;
+
+/// A JavaScript callback used to render a custom Liquid tag.
 pub type LiquidTagCallback =
     ThreadsafeFunction<LiquidTagArgs, LiquidTagReturn, LiquidTagArgs, Status, false, true, 0>;
 
+/// A Liquid tag implemented by a JavaScript callback.
 #[derive(Clone)]
 pub struct LiquidTag {
+    /// The tag name used in Liquid templates.
     pub name: &'static str,
+    /// Callback invoked with the evaluated tag arguments.
     pub callback: Arc<LiquidTagCallback>,
 }
 

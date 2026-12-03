@@ -1,12 +1,10 @@
 //! Hybrid partials hooks
 //!
-//! How Partials Work in liquid 0.26
+//! Liquid's parser expects partial sources to implement
+//! `liquid_engine::partials::PartialSource`.
+//! This module combines an optional JavaScript loader and filesystem directory.
 //!
-//! `ParserBuilder::partials()`` expects a PartialCompiler,
-//! such as `EagerCompiler<T>`` or `LazyCompiler<T>``, where T implements `liquid_engine::partials::PartialSource`.
-//!
-//! - `EagerCompiler`: Compiles partials once when `build()` is called (fast, ideal for known folders).
-//! - `LazyCompiler`: Loads and compiles partials on demand during `parser.parse()` (ideal for dynamic JS callbacks or databases).
+//! The configured `SourcePriority` determines which source is tried first.
 
 use liquid_engine::partials::PartialSource;
 use napi::bindgen_prelude::*;
@@ -16,6 +14,7 @@ use std::borrow::Cow;
 use std::path::{Component, Path, PathBuf};
 use std::sync::Arc;
 
+/// Ordering used when resolving partial or layout template sources.
 #[napi(string_enum)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SourcePriority {
@@ -25,8 +24,16 @@ pub enum SourcePriority {
     FileSystemFirst,
 }
 
+/// Arguments passed to a partial or layout source loader.
+///
+/// The single string is the requested partial or layout name.
 pub type SourceLoaderArgs = FnArgs<(String,)>;
+
+/// Asynchronous source loader result; `None` indicates that the name is not
+/// available from this loader.
 pub type SourceLoaderReturn = Promise<Option<String>>;
+
+/// Thread-safe JavaScript callback used to load partials or layouts.
 pub type SourceLoaderCallback = ThreadsafeFunction<
     SourceLoaderArgs,
     SourceLoaderReturn,
@@ -37,10 +44,15 @@ pub type SourceLoaderCallback = ThreadsafeFunction<
     0,
 >;
 
+/// A partial source that can load templates from JavaScript or the filesystem.
 pub struct HybridPartialSource {
+    /// Optional callback that resolves a partial name to its source.
     pub loader: Option<Arc<SourceLoaderCallback>>,
+    /// Optional directory containing partial template files.
     pub partials_dir: Option<PathBuf>,
+    /// Determines whether the loader or filesystem is tried first.
     pub priority: SourcePriority,
+    /// Extensions tried, in order, for names without an extension.
     pub extensions: Vec<String>,
 }
 

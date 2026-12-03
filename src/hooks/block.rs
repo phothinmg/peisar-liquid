@@ -1,3 +1,5 @@
+//! JavaScript-backed Liquid block tags.
+
 use napi::bindgen_prelude::*;
 use napi::threadsafe_function::ThreadsafeFunction;
 use std::io::Write;
@@ -9,15 +11,26 @@ use liquid_core::{
 };
 use liquid_engine::ValueView;
 
+/// Arguments passed to a registered Liquid block callback.
+///
+/// The tuple contains the rendered block body followed by the evaluated tag arguments.
 pub type LiquidBlockArgs = FnArgs<(String, Vec<serde_json::Value>)>;
+
+/// A block callback result, either returned immediately or asynchronously.
 pub type LiquidBlockReturn = Either<String, Promise<String>>;
+
+/// A JavaScript callback used to render a custom Liquid block.
 pub type LiquidBlockCallback =
     ThreadsafeFunction<LiquidBlockArgs, LiquidBlockReturn, LiquidBlockArgs, Status, false, true, 0>;
 
+/// A Liquid block tag implemented by a JavaScript callback.
 #[derive(Clone)]
 pub struct LiquidBlock {
+    /// The opening tag name.
     pub start_tag: &'static str,
+    /// The closing tag name.
     pub end_tag: &'static str,
+    /// Callback invoked with the rendered block body and evaluated tag arguments.
     pub callback: Arc<LiquidBlockCallback>,
 }
 

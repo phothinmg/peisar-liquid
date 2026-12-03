@@ -1,5 +1,13 @@
+//! JavaScript bindings for rendering Liquid templates with custom behavior.
+//!
+//! [`PeisarLiquid`] provides template rendering and registration of custom
+//! filters, tags, blocks, partial loaders, and layouts. YAML parsing is also
+//! available through [`yaml_parser`].
+
 mod front_matter;
+/// Implementations of JavaScript-backed Liquid hooks.
 pub mod hooks;
+/// YAML parsing utilities.
 pub mod yaml_parser;
 
 use front_matter::front_matter;
@@ -729,7 +737,11 @@ impl PeisarLiquid {
         &self,
         env: Env,
         this: Reference<PeisarLiquid>,
-        #[napi(ts_arg_type = "LiquidPlugin")] plugin: Function<'_, Reference<PeisarLiquid>, ()>,
+        #[napi(ts_arg_type = "PeisarLiquidPlugin")] plugin: Function<
+            '_,
+            Reference<PeisarLiquid>,
+            (),
+        >,
     ) -> napi::Result<Reference<PeisarLiquid>> {
         // Clone the Reference so we can pass one to the plugin and return the other
         let plugin_arg = this.clone(env)?;

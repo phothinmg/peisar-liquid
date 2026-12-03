@@ -1,13 +1,21 @@
 use napi_derive::napi;
 
+/// Parsed front matter and the remaining template body.
 #[napi(object)]
 #[derive(Debug, Default)]
 pub struct ParsedFrontmatter {
+    /// Layout name extracted from the front matter or leading layout tag.
     pub layout: Option<String>,
+    /// Template source with front matter or the layout tag removed.
     pub body: String,
+    /// YAML front matter fields, excluding the `layout` field.
     pub front_matter: serde_json::Value,
 }
 
+/// Extracts YAML front matter or a leading `{% layout %}` tag from a template.
+///
+/// If neither format is present, the complete source is returned as the body
+/// with an empty front matter object.
 #[napi]
 pub fn front_matter(source: String) -> napi::Result<ParsedFrontmatter> {
     let trimmed = source.trim_start();

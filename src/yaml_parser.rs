@@ -1,11 +1,12 @@
+//! YAML parsing exposed to JavaScript.
+
 use napi::Result;
 use napi_derive::napi;
 
 /// Parses YAML text and returns the result as a JavaScript-compatible value.
 #[napi(js_name = "parseYaml")]
 pub fn parse_yaml(yaml: String) -> Result<serde_json::Value> {
-    serde_yml::from_str(&yaml)
-        .map_err(|error| napi::Error::from_reason(error.to_string()))
+    serde_yml::from_str(&yaml).map_err(|error| napi::Error::from_reason(error.to_string()))
 }
 
 #[cfg(test)]

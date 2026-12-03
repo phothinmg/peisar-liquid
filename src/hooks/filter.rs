@@ -1,3 +1,5 @@
+//! JavaScript-backed Liquid filters.
+
 use liquid_core::{
     Display_filter, Expression, Filter, FilterReflection, ParseFilter, Result, Runtime, Value,
     parser::{FilterArguments, ParameterReflection},
@@ -7,9 +9,16 @@ use napi::bindgen_prelude::*;
 use napi::threadsafe_function::ThreadsafeFunction;
 use std::sync::Arc;
 
-// Type Aliases
+/// Arguments passed to a registered Liquid filter callback.
+///
+/// The tuple contains the input value followed by evaluated positional
+/// arguments.
 pub type LiquidFilterArgs = FnArgs<(serde_json::Value, Vec<serde_json::Value>)>;
+
+/// Asynchronous result returned by a Liquid filter callback.
 pub type LiquidFilterReturn = Promise<serde_json::Value>;
+
+/// A JavaScript callback used to evaluate a custom Liquid filter.
 pub type LiquidFilterCallback = ThreadsafeFunction<
     LiquidFilterArgs,
     LiquidFilterReturn,
@@ -20,9 +29,12 @@ pub type LiquidFilterCallback = ThreadsafeFunction<
     0,
 >;
 
+/// A Liquid filter implemented by a JavaScript callback.
 #[derive(Clone)]
 pub struct LiquidFilter {
+    /// The filter name used in Liquid templates.
     pub name: &'static str,
+    /// Callback invoked with the filter input and positional arguments.
     pub callback: Arc<LiquidFilterCallback>,
 }
 
