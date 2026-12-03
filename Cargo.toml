@@ -4,9 +4,9 @@ version = "1.0.0"
 edition = "2024"
 license = "Apache-2.0"
 repository = "https://github.com/phothinmg/peisar-liquid"
+description = "Extended liquid parser of liquid-rs"
 readme = "README.md"
 exclude = [
-    "tests/**/*",
     "test/**/*",
     "specs/**/*",
     "scripts/**/*",
