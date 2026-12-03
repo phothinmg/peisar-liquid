@@ -1,0 +1,62 @@
+- name: chain_default_in_middle
+  template: "{{ val | default: 'fallback' | upcase }}"
+  environment:
+    val: null
+  expected: "FALLBACK"
+  complexity: 348
+  hint: |
+    default provides fallback for nil, then upcase transforms it.
+
+- name: chain_compact_then_process
+  template: "{{ items | compact | map: 'name' | sort | first }}"
+  environment:
+    items:
+      - name: "Zeta"
+      - null
+      - name: "Alpha"
+      - null
+  expected: "Alpha"
+  complexity: 349
+  hint: |
+    compact removes nulls first, then map/sort/first works on clean array.
+
+- name: chain_where_empty_result
+  template: "{{ items | where: 'active' | map: 'name' | default: 'none' | upcase }}"
+  environment:
+    items:
+      - name: "Alice"
+        active: false
+      - name: "Bob"
+        active: false
+  expected: "NONE"
+  complexity: 350
+  hint: |
+    where returns empty array, map returns empty, default activates, upcase applies.
+
+- name: chain_nil_safe_with_size
+  template: "{{ items | compact | size | default: 0 }}"
+  environment:
+    items: null
+  expected: "0"
+  complexity: 351
+  hint: |
+    nil | compact may return nil or empty. size of nil is often empty string.
+    default: 0 ensures numeric output.
+
+- name: chain_first_of_empty_default
+  template: "{{ items | first | default: 'empty' }}"
+  environment:
+    items: []
+  expected: "empty"
+  complexity: 352
+  hint: |
+    first of empty array is nil, default provides fallback.
+
+- name: chain_uniq_on_nils
+  template: "{{ items | uniq | compact | join: ',' }}"
+  environment:
+    items: [1, null, 2, null, 1, null]
+  expected: "1,2"
+  complexity: 353
+  hint: |
+    uniq keeps one null, compact removes it, join combines remaining.

@@ -1,0 +1,6 @@
+{
+  "name": "peisar_liquid",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "type": "commonjs"
+}

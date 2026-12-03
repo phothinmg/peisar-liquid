@@ -1,0 +1,82 @@
+- name: chain_math_with_coercion
+  template: "{{ price | times: quantity | plus: shipping | round: 2 }}"
+  environment:
+    price: "19.99"
+    quantity: 3
+    shipping: "5.50"
+  expected: "65.47"
+  complexity: 354
+  hint: |
+    String prices coerced to numbers for math operations.
+    19.99 * 3 + 5.50 = 65.47
+
+- name: chain_array_math_aggregation
+  template: "{{ prices | map: 'amount' | sum | divided_by: prices.size | round: 2 }}"
+  environment:
+    prices:
+      - amount: 10
+      - amount: 20
+      - amount: 30
+  expected: "20"
+  complexity: 355
+  hint: |
+    Map amounts, sum them, divide by count for average.
+    60 / 3 = 20 (integer division). sum filter may not exist in all implementations.
+
+- name: chain_conditional_filter_result
+  template: "{% assign filtered = items | where: 'stock', true %}{{ filtered | map: 'name' | sort | first | default: 'None in stock' }}"
+  environment:
+    items:
+      - name: "Widget"
+        stock: false
+      - name: "Gadget"
+        stock: true
+      - name: "Alpha"
+        stock: true
+  expected: "Alpha"
+  complexity: 356
+  hint: |
+    where filters by stock=true, then processes the result chain.
+
+- name: chain_nested_objects
+  template: "{{ orders | map: 'items' | flatten | map: 'price' | sum }}"
+  environment:
+    orders:
+      - items:
+          - price: 10
+          - price: 20
+      - items:
+          - price: 30
+  expected: "60"
+  complexity: 357
+  hint: |
+    Flatten nested arrays before aggregating. Total: 10 + 20 + 30 = 60.
+    flatten filter required.
+
+- name: chain_string_to_array_to_string
+  template: "{{ text | split: '' | reverse | join: '' }}"
+  environment:
+    text: "hello"
+  expected: "olleh"
+  complexity: 358
+  hint: |
+    Split into characters, reverse array, join back. String reversal pattern.
+
+- name: chain_complex_transformation
+  template: "{{ products | where: 'available' | sort: 'price' | map: 'name' | first | default: 'No products' | append: ' is cheapest' }}"
+  environment:
+    products:
+      - name: "Expensive"
+        price: 100
+        available: true
+      - name: "Cheap"
+        price: 10
+        available: true
+      - name: "Unavailable"
+        price: 5
+        available: false
+  expected: "Cheap is cheapest"
+  complexity: 359
+  hint: |
+    Filter available, sort by price, get first name, append message.
+    Full transformation pipeline.
