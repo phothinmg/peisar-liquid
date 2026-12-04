@@ -10,6 +10,7 @@
     "Renderable",
     "rlib",
     "serde",
+    "strftime",
     "threadsafe",
     "truncatewords",
     "tsfn",

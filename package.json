@@ -1,7 +1,7 @@
 {
   "name": "peisar-liquid",
   "version": "1.0.0",
-  "description": "",
+  "description": "JavaScript and TypeScript bindings for liquid-rs",
   "type": "module",
   "main": "index.cjs",
   "module": "index.mjs",
@@ -19,7 +19,8 @@
     }
   },
   "scripts": {
-    "test": "bash scripts/test.sh"
+    "test": "bash scripts/test.sh",
+    "npm:dir": "napi create-npm-dirs --config-path napi.config.json"
   },
   "keywords": [],
   "devDependencies": {

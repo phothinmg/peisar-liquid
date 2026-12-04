@@ -1,9 +1,0 @@
-[
-  {
-    "name": "chain_nil_safe_with_size",
-    "template": "{{ items | compact | size | default: 0 }}",
-    "complexity": 351,
-    "hint": "nil | compact may return nil or empty. size of nil is often empty string.\ndefault: 0 ensures numeric output.\n",
-    "error": "liquid: Invalid input\n  with:\n    cause=Array expected\nfrom: Filter error\n  with:\n    filter=compact : \n    input=nil\n"
-  }
-]

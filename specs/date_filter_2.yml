@@ -1,0 +1,32 @@
+- name: date_now_year_pattern
+  template: "{{ 'now' | date: '%Y' }}"
+  expected_pattern: "^20[2-9][0-9]$"
+  complexity: 500
+  hint: |
+    This test uses expected_pattern for regex matching instead of a fixed value.
+    It matches any 4-digit year from 2020-2099, useful when time isn't frozen.
+    Note: During normal spec runs, time IS frozen to 2024, so this always matches "2024".
+
+- name: date_now_iso_format_pattern
+  template: "{{ 'now' | date: '%Y-%m-%d' }}"
+  expected_pattern: "^\\d{4}-\\d{2}-\\d{2}$"
+  complexity: 500
+  hint: |
+    Validates that date output matches ISO 8601 date format (YYYY-MM-DD).
+    Uses regex pattern to match any valid date format without checking specific value.
+
+- name: date_now_full_timestamp_pattern
+  template: "{{ 'now' | date: '%Y-%m-%d %H:%M:%S' }}"
+  expected_pattern: "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$"
+  complexity: 500
+  hint: |
+    Validates full ISO-style timestamp format.
+    Pattern ensures YYYY-MM-DD HH:MM:SS structure without validating specific values.
+
+- name: date_unix_timestamp_output_pattern
+  template: "{{ 'now' | date: '%s' }}"
+  expected_pattern: "^\\d{10}$"
+  complexity: 500
+  hint: |
+    Unix timestamp should be a 10-digit number (valid until year 2286).
+    Pattern matching is useful here since the exact value depends on current time.

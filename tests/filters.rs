@@ -1,42 +1,18 @@
-use peisar_liquid::{PeisarLiquid, hooks::partial::SourcePriority};
+use peisar_liquid::{
+    PeisarLiquid,
+    hooks::partial::SourcePriority,
+    test_helper::{LiquidTestResult, get_specs},
+};
 
 // Tests with shopify liquid-spec
 // COMPLEXITY 336-359: Filter Chains
 // Features: Long-tail standard behavior and parser/scope/filesystem edge cases
 // https://github.com/Shopify/liquid-spec/tree/main#liquid-spec
 
-#[derive(serde::Deserialize)]
-struct LiquidFilterTest {
-    #[allow(unused)]
-    pub name: String,
-    pub template: String,
-    pub environment: serde_json::Value,
-    pub expected: String,
-    #[allow(unused)]
-    pub complexity: u32,
-    #[allow(unused)]
-    pub hint: String,
-}
-#[derive(serde::Deserialize, serde::Serialize)]
-struct FilterResult {
-    pub name: String,
-    pub template: String,
-    pub complexity: u32,
-    pub hint: String,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub error: Option<String>,
-}
-
-fn get_specs(path: &str) -> Vec<LiquidFilterTest> {
-    let txt = std::fs::read_to_string(path).unwrap();
-    let specs: Vec<LiquidFilterTest> = serde_yml::from_str(&txt).unwrap();
-    specs
-}
-
 #[test]
 fn test_for_basic_filters() {
-    let mut failed: Vec<FilterResult> = Vec::new();
-    let mut passed: Vec<FilterResult> = Vec::new();
+    let mut failed: Vec<LiquidTestResult> = Vec::new();
+    let mut passed: Vec<LiquidTestResult> = Vec::new();
     let runtime = tokio::runtime::Runtime::new().unwrap();
     let specs = get_specs("specs/filters-spec/basic.yml");
     let liquid = PeisarLiquid::new(Some(SourcePriority::LoaderFirst));
@@ -44,9 +20,10 @@ fn test_for_basic_filters() {
         let expected = spec.expected.clone();
         let context = spec.environment.clone();
         let template = spec.template.clone();
-        let mut obj = FilterResult {
+        let mut obj = LiquidTestResult {
             name: spec.name.clone(),
             template: spec.template.clone(),
+            expected: spec.expected.clone(),
             complexity: spec.complexity.clone(),
             hint: spec.hint.clone(),
             error: None,
@@ -71,7 +48,7 @@ fn test_for_basic_filters() {
     }
     if passed.len() != 0 {
         std::fs::write(
-            "specs/results/rust/filters/passed/base.json",
+            "results/rust/filters_base_passed.json",
             serde_json::to_string_pretty(&passed).unwrap(),
         )
         .unwrap();
@@ -79,7 +56,7 @@ fn test_for_basic_filters() {
 
     if failed.len() != 0 {
         std::fs::write(
-            "specs/results/rust/filters/failed/base.json",
+            "results/rust/filters_base_failed.json",
             serde_json::to_string_pretty(&failed).unwrap(),
         )
         .unwrap();
@@ -88,8 +65,8 @@ fn test_for_basic_filters() {
 
 #[test]
 fn test_for_longer_filters() {
-    let mut failed: Vec<FilterResult> = Vec::new();
-    let mut passed: Vec<FilterResult> = Vec::new();
+    let mut failed: Vec<LiquidTestResult> = Vec::new();
+    let mut passed: Vec<LiquidTestResult> = Vec::new();
     let runtime = tokio::runtime::Runtime::new().unwrap();
     let specs = get_specs("specs/filters-spec/longer.yml");
     let liquid = PeisarLiquid::new(Some(SourcePriority::LoaderFirst));
@@ -97,9 +74,10 @@ fn test_for_longer_filters() {
         let expected = spec.expected.clone();
         let context = spec.environment.clone();
         let template = spec.template.clone();
-        let mut obj = FilterResult {
+        let mut obj = LiquidTestResult {
             name: spec.name.clone(),
             template: spec.template.clone(),
+            expected: spec.expected.clone(),
             complexity: spec.complexity.clone(),
             hint: spec.hint.clone(),
             error: None,
@@ -124,7 +102,7 @@ fn test_for_longer_filters() {
     }
     if passed.len() != 0 {
         std::fs::write(
-            "specs/results/rust/filters/passed/longer.json",
+            "results/rust/filters_longer_passed.json",
             serde_json::to_string_pretty(&passed).unwrap(),
         )
         .unwrap();
@@ -132,7 +110,7 @@ fn test_for_longer_filters() {
 
     if failed.len() != 0 {
         std::fs::write(
-            "specs/results/rust/filters/failed/longer.json",
+            "results/rust/filters_longer_failed.json",
             serde_json::to_string_pretty(&failed).unwrap(),
         )
         .unwrap();
@@ -141,8 +119,8 @@ fn test_for_longer_filters() {
 
 #[test]
 fn test_for_nil_empty_filters() {
-    let mut failed: Vec<FilterResult> = Vec::new();
-    let mut passed: Vec<FilterResult> = Vec::new();
+    let mut failed: Vec<LiquidTestResult> = Vec::new();
+    let mut passed: Vec<LiquidTestResult> = Vec::new();
     let runtime = tokio::runtime::Runtime::new().unwrap();
     let specs = get_specs("specs/filters-spec/nil_empty.yml");
     let liquid = PeisarLiquid::new(Some(SourcePriority::LoaderFirst));
@@ -150,9 +128,10 @@ fn test_for_nil_empty_filters() {
         let expected = spec.expected.clone();
         let context = spec.environment.clone();
         let template = spec.template.clone();
-        let mut obj = FilterResult {
+        let mut obj = LiquidTestResult {
             name: spec.name.clone(),
             template: spec.template.clone(),
+            expected: spec.expected.clone(),
             complexity: spec.complexity.clone(),
             hint: spec.hint.clone(),
             error: None,
@@ -177,7 +156,7 @@ fn test_for_nil_empty_filters() {
     }
     if passed.len() != 0 {
         std::fs::write(
-            "specs/results/rust/filters/passed/nil_empty.json",
+            "results/rust/filters_nil_empty_passed.json",
             serde_json::to_string_pretty(&passed).unwrap(),
         )
         .unwrap();
@@ -185,7 +164,7 @@ fn test_for_nil_empty_filters() {
 
     if failed.len() != 0 {
         std::fs::write(
-            "specs/results/rust/filters/failed/nil_empty.json",
+            "results/rust/filters_nil_empty_failed.json",
             serde_json::to_string_pretty(&failed).unwrap(),
         )
         .unwrap();
@@ -194,8 +173,8 @@ fn test_for_nil_empty_filters() {
 
 #[test]
 fn test_for_mixed_filters() {
-    let mut failed: Vec<FilterResult> = Vec::new();
-    let mut passed: Vec<FilterResult> = Vec::new();
+    let mut failed: Vec<LiquidTestResult> = Vec::new();
+    let mut passed: Vec<LiquidTestResult> = Vec::new();
     let runtime = tokio::runtime::Runtime::new().unwrap();
     let specs = get_specs("specs/filters-spec/mixed.yml");
     let liquid = PeisarLiquid::new(Some(SourcePriority::LoaderFirst));
@@ -203,9 +182,10 @@ fn test_for_mixed_filters() {
         let expected = spec.expected.clone();
         let context = spec.environment.clone();
         let template = spec.template.clone();
-        let mut obj = FilterResult {
+        let mut obj = LiquidTestResult {
             name: spec.name.clone(),
             template: spec.template.clone(),
+            expected: spec.expected.clone(),
             complexity: spec.complexity.clone(),
             hint: spec.hint.clone(),
             error: None,
@@ -230,7 +210,7 @@ fn test_for_mixed_filters() {
     }
     if passed.len() != 0 {
         std::fs::write(
-            "specs/results/rust/filters/passed/mixed.json",
+            "results/rust/filters_mixed_passed.json",
             serde_json::to_string_pretty(&passed).unwrap(),
         )
         .unwrap();
@@ -238,7 +218,7 @@ fn test_for_mixed_filters() {
 
     if failed.len() != 0 {
         std::fs::write(
-            "specs/results/rust/filters/failed/mixed.json",
+            "results/rust/filters_mixed_failed.json",
             serde_json::to_string_pretty(&failed).unwrap(),
         )
         .unwrap();

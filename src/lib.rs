@@ -7,6 +7,7 @@
 mod front_matter;
 /// Implementations of JavaScript-backed Liquid hooks.
 pub mod hooks;
+pub mod test_helper;
 /// YAML parsing utilities.
 pub mod yaml_parser;
 
