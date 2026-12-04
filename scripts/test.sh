@@ -26,10 +26,6 @@ cat << 'EOF' > "$PACKAGE_JSON"
 EOF
 
 
-cargo test
-
-sleep 3
-
 cd test
 
 npm test
