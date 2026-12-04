@@ -1,7 +1,7 @@
 {
   "name": "peisar-liquid",
   "version": "1.0.0",
-  "description": "JavaScript and TypeScript bindings for liquid-rs",
+  "description": "A Rust-backed Liquid template engine for Node.js",
   "type": "module",
   "main": "index.cjs",
   "module": "index.mjs",

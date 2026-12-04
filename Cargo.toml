@@ -4,7 +4,7 @@ version = "1.0.0"
 edition = "2024"
 license = "Apache-2.0"
 repository = "https://github.com/phothinmg/peisar-liquid"
-description = "JavaScript and TypeScript bindings for liquid-rs"
+description = "A Rust-backed Liquid template engine for Node.js"
 readme = "README.md"
 exclude = [
     "test/**/*",
