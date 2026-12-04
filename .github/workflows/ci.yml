@@ -76,6 +76,7 @@ jobs:
             target: aarch64-pc-windows-msvc
           - host: ubuntu-latest
             target: wasm32-wasip1-threads
+            rustflags: --cfg tokio_unstable
 
     name: Build ${{ matrix.settings.target }}
     runs-on: ${{ matrix.settings.host }}
@@ -104,6 +105,8 @@ jobs:
 
       - name: Build native module
         run: npx napi build --platform --release --target ${{ matrix.settings.target }} ${{ matrix.settings.flags }} --config-path napi.config.json
+        env:
+          RUSTFLAGS: ${{ matrix.settings.rustflags }}
 
       # Upload artifact step in build job to include the generated WASM JavaScript files
       - name: Upload artifact
