@@ -6,7 +6,7 @@ cd "$repo_root"
 
 DES_DIR="test/peisar_liquid"
 PACKAGE_JSON="$DES_DIR/package.json"
-RESULTS_DIR="results"
+RESULTS_DIR="results/node-js"
 
 # Build Peisar Core
 
@@ -14,7 +14,7 @@ RESULTS_DIR="results"
 
 npx napi build --platform  --config-path napi.config.json --output-dir "$DES_DIR"
 
-[ ! -d "$RESULTS_DIR" ] && mkdir -p -- "$RESULTS_DIR"
+mkdir -p -- "$RESULTS_DIR"
 
 cat << 'EOF' > "$PACKAGE_JSON"
 {
