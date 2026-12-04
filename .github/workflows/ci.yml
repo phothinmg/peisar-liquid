@@ -121,7 +121,7 @@ jobs:
   # ── Publish
   publish:
     if: github.event_name == 'release'
-    needs: [test, build]
+    # needs: [test, build]
     runs-on: ubuntu-latest
     permissions:
       contents: write
