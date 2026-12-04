@@ -18,6 +18,7 @@ const fs = require("fs");
  * @typedef FilterResult
  * @property {string} name
  * @property {string} template
+ * @property {string} expected
  * @property {number} complexity
  * @property {string} hint
  * @property {string} [error]
@@ -56,6 +57,7 @@ describe("Tests for liquid filters", () => {
       let obj = {
         name: spec.name,
         template: spec.template,
+        expected: spec.expected,
         complexity: spec.complexity,
         hint: spec.hint,
       };
@@ -75,10 +77,10 @@ describe("Tests for liquid filters", () => {
       }
     }
     if (passed.length > 0) {
-      write_json("specs/results/node-js/filters/passed/base.json", passed);
+      write_json("results/node-js/filters_base_passed.json", passed);
     }
     if (failed.length > 0) {
-      write_json("specs/results/node-js/filters/failed/base.json", failed);
+      write_json("results/node-js/filters_base_failed.json", failed);
     }
   });
   it("Test for longer filter", async () => {
@@ -93,6 +95,7 @@ describe("Tests for liquid filters", () => {
       let obj = {
         name: spec.name,
         template: spec.template,
+        expected: spec.expected,
         complexity: spec.complexity,
         hint: spec.hint,
       };
@@ -112,10 +115,10 @@ describe("Tests for liquid filters", () => {
       }
     }
     if (passed.length > 0) {
-      write_json("specs/results/node-js/filters/passed/longer.json", passed);
+      write_json("results/node-js/filters_longer_passed.json", passed);
     }
     if (failed.length > 0) {
-      write_json("specs/results/node-js/filters/failed/longer.json", failed);
+      write_json("results/node-js/filters_longer_failed.json", failed);
     }
   });
   it("Test for Null or Empty filter", async () => {
@@ -130,6 +133,7 @@ describe("Tests for liquid filters", () => {
       let obj = {
         name: spec.name,
         template: spec.template,
+        expected: spec.expected,
         complexity: spec.complexity,
         hint: spec.hint,
       };
@@ -149,10 +153,10 @@ describe("Tests for liquid filters", () => {
       }
     }
     if (passed.length > 0) {
-      write_json("specs/results/node-js/filters/passed/nil_empty.json", passed);
+      write_json("results/node-js/filters_nil_empty_passed.json", passed);
     }
     if (failed.length > 0) {
-      write_json("specs/results/node-js/filters/failed/nil_empty.json", failed);
+      write_json("results/node-js/filters_nil_empty_failed.json", failed);
     }
   });
   it("Test for mixed filter", async () => {
@@ -167,6 +171,7 @@ describe("Tests for liquid filters", () => {
       let obj = {
         name: spec.name,
         template: spec.template,
+        expected: spec.expected,
         complexity: spec.complexity,
         hint: spec.hint,
       };
@@ -186,10 +191,86 @@ describe("Tests for liquid filters", () => {
       }
     }
     if (passed.length > 0) {
-      write_json("specs/results/node-js/filters/passed/mixed.json", passed);
+      write_json("results/node-js/filters_mixed_passed.json", passed);
     }
     if (failed.length > 0) {
-      write_json("specs/results/node-js/filters/failed/mixed.json", failed);
+      write_json("results/node-js/filters_mixed_failed.json", failed);
+    }
+  });
+  it("Test for date filter 1", async () => {
+    const passed = [];
+    const failed = [];
+    const specs = getSpec("specs/date_filter.yml");
+    const liquid = new PeisarLiquid("LoaderFirst");
+    for (const spec of specs) {
+      /**
+       * @type {FilterResult}
+       */
+      let obj = {
+        name: spec.name,
+        template: spec.template,
+        expected: spec.expected,
+        complexity: spec.complexity,
+        hint: spec.hint,
+      };
+      try {
+        const actual = await liquid.render(spec.template, {});
+        if (spec.expected === actual) {
+          passed.push(obj);
+          assert.deepEqual(spec.expected, actual);
+        } else {
+          failed.push(obj);
+          assert.notDeepEqual(spec.expected, actual);
+        }
+      } catch (error) {
+        assert.ok(error instanceof Error, "Expected render to throw an Error");
+        obj.error = error.message;
+        failed.push(obj);
+      }
+    }
+    if (passed.length > 0) {
+      write_json("results/node-js/date_filters_passed.json", passed);
+    }
+    if (failed.length > 0) {
+      write_json("results/node-js/date_filters_failed.json", failed);
+    }
+  });
+  it("Test for date filter 2", async () => {
+    const passed = [];
+    const failed = [];
+    const specs = getSpec("specs/date_filter_2.yml");
+    const liquid = new PeisarLiquid("LoaderFirst");
+    for (const spec of specs) {
+      /**
+       * @type {FilterResult}
+       */
+      let obj = {
+        name: spec.name,
+        template: spec.template,
+        expected: spec.expected_pattern,
+        complexity: spec.complexity,
+        hint: spec.hint,
+      };
+      try {
+        const actual = await liquid.render(spec.template, {});
+        if (spec.expected_pattern === actual) {
+          passed.push(obj);
+          assert.deepEqual(spec.expected_pattern, actual);
+        } else {
+          failed.push(obj);
+          assert.notDeepEqual(spec.expected_pattern, actual);
+        }
+      } catch (error) {
+        assert.ok(error instanceof Error, "Expected render to throw an Error");
+        obj.error = error.message;
+        failed.push(obj);
+      }
+    }
+    if (passed.length > 0) {
+      write_json("results/node-js/date_filters_passed_2.json", passed);
+    }
+    if (failed.length > 0) {
+      write_json("results/node-js/date_filters_failed_2.json", failed);
     }
   });
 });
