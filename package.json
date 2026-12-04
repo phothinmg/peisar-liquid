@@ -1,6 +1,6 @@
 {
   "name": "peisar-liquid",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "gitHead": "6e3b0cc239fabed52246e01cffe7b7cb845668a5",
   "description": "A Rust-backed Liquid template engine for Node.js",
   "keywords": [],
