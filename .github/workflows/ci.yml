@@ -102,6 +102,9 @@ jobs:
         with:
           version: 0.15.2
 
+      - name: Build native module
+        run: npx napi build --platform --release --target ${{ matrix.settings.target }} ${{ matrix.settings.flags }} --config-path napi.config.json
+
       # Upload artifact step in build job to include the generated WASM JavaScript files
       - name: Upload artifact
         uses: actions/upload-artifact@v7
