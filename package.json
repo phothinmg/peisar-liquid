@@ -1,6 +1,6 @@
 {
   "name": "peisar-liquid",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "gitHead": "6e3b0cc239fabed52246e01cffe7b7cb845668a5",
   "description": "A Rust-backed Liquid template engine for Node.js",
   "keywords": [],
@@ -29,5 +29,9 @@
     "emnapi": "2.0.0-beta.5",
     "oxfmt": "^0.76.0",
     "oxlint": "^1.91.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/phothinmg/peisar-liquid.git"
   }
 }
